@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -48,7 +49,7 @@ fun PostListScreen(
      * Replace this hardcoded 'val isListVisible = true' by collecting from the state.
      * Example: val isListVisible by viewModel.isListVisible.collectAsState()
      */
-    val isListVisible = true
+    val isListVisible by viewModel.isListVisible.collectAsState(true)
 
     Scaffold(
         topBar = {
@@ -109,6 +110,7 @@ fun PostListScreen(
                          * Call the ViewModel's toggle function when clicked.
                          * Example: viewModel.toggleListVisibility()
                          */
+                        viewModel.toggleListVisibility()
                     },
                     shape = RoundedCornerShape(50),
                     colors = ButtonDefaults.buttonColors(

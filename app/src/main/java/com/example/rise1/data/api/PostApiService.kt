@@ -21,4 +21,7 @@ interface PostApiService {
      * @GET("posts/{id}")
      * suspend fun getPostDetail(@Path("id") id: Int): Post
      */
+
+    @GET("posts/{id}")
+    suspend fun getPostDetail(@Path("id") id : Int): Post
 }

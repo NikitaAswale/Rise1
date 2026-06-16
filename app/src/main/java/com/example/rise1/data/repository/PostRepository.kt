@@ -15,4 +15,6 @@ interface PostRepository {
      * Example:
      * suspend fun getPostDetail(id: Int): Result<Post>
      */
+
+    suspend fun getPostDetails(id : Int): Result<Post>
 }
