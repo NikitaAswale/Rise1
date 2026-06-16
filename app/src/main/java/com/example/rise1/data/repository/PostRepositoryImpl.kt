@@ -27,4 +27,13 @@ class PostRepositoryImpl @Inject constructor(
      * 2. Wrap the API call in a try-catch block to handle exceptions (like IOExceptions).
      * 3. Return Result.success(response) on success, or Result.failure(exception) on error.
      */
+
+    override suspend fun getPostDetails(id: Int): Result<Post>{
+        return try {
+            val response1 = apiService.getPostDetail(id)
+            Result.success(response1)
+        }catch (e: Exception){
+            Result.failure(e)
+        }
+    }
 }

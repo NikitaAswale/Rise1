@@ -35,14 +35,12 @@ class PostListViewModel @Inject constructor(
      * 
      * Un-comment and complete the code below for Exercise 2:
      */
-    /*
     private val _isListVisible = MutableStateFlow(true)
     val isListVisible: StateFlow<Boolean> = _isListVisible.asStateFlow()
 
     fun toggleListVisibility() {
         _isListVisible.value = !_isListVisible.value
     }
-    */
 
     init {
         fetchPosts()
